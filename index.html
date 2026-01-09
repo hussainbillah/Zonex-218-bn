@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zonex-218 | কোয়ান্টাম-অপ্টিমাইজড অ্যারোস্পেস মেটাল | সোনিসিয়াম কোয়ান্টাম ল্যাব</title>
+    <meta name="description" content="Zonex-218: বাংলাদেশের সোনিসিয়াম কোয়ান্টাম ল্যাব কর্তৃক আবিষ্কৃত কোয়ান্টাম-অপ্টিমাইজড অ্যারোস্পেস গ্রেড সংকর ধাতু। উচ্চ দৃঢ়তা, হালকা ওজন ও তাপসহনশীলতা সহ অত্যাধুনিক উপাদান বিজ্ঞানের নমুনা।">
+    <meta name="keywords" content="Zonex-218, কোয়ান্টাম মেটাল, অ্যারোস্পেস অ্যালয়, সোনিসিয়াম ল্যাব, বাংলাদেশ গবেষণা, VQE সিমুলেশন, কৃত্রিম বুদ্ধিমত্তা, উপকরণ বিজ্ঞান">
+    <meta name="author" content="Sonicium Quantum Lab">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- AOS (Animate On Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #0f172a;
+            --secondary-color: #1e40af;
+            --accent-color: #06b6d4;
+            --light-bg: #f8fafc;
+            --dark-text: #1e293b;
+            --light-text: #64748b;
+            --white: #ffffff;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Anek Bangla', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary-color), var(--accent-color));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--light-text);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 15px auto 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(to right, var(--secondary-color), var(--accent-color));
+            color: var(--white);
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(30, 64, 175, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(30, 64, 175, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary-color);
+            color: var(--white);
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo-text span {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: 150px;
+            padding-bottom: 100px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(30, 64, 175, 0.05) 100%);
+            border-radius: 50%;
+            top: -300px;
+            right: -200px;
+            z-index: 0;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background-color: var(--accent-color);
+            color: var(--white);
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-title span {
+            color: var(--secondary-color);
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: var(--light-text);
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .hero-stats {
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            max-width: 500px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            width: calc(50% - 10px);
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        /* Research Section */
+        .research-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .research-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .research-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .research-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .research-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .research-card p {
+            color: var(--light-text);
+        }
+
+        /* Applications Section */
+        .applications {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+
+        .application-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .application-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .application-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .app-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--white);
+            font-size: 2rem;
+        }
+
+        .application-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .application-card p {
+            color: var(--light-text);
+            font-size: 0.95rem;
+        }
+
+        /* Data Visualization */
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .chart-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .chart-card h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            text-align: center;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        /* Future Research */
+        .future-research-list {
+            max-width: 800px;
+            margin: 50px auto 0;
+        }
+
+        .research-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .research-item:hover {
+            transform: translateX(10px);
+        }
+
+        .research-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .research-content h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .research-content p {
+            color: var(--light-text);
+        }
+
+        /* Profile Section */
+        .profile {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+
+        .profile-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .profile-image {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid var(--white);
+            box-shadow: var(--card-shadow);
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-info {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .profile-info h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .profile-title {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .profile-bio {
+            color: var(--light-text);
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .profile-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .profile-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--white);
+            border-radius: 30px;
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .profile-link:hover {
+            transform: translateY(-5px);
+            background: var(--secondary-color);
+            color: var(--white);
+        }
+
+        /* Lab Section */
+        .lab-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            align-items: center;
+        }
+
+        .lab-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .lab-description {
+            color: var(--light-text);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .contact-info {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .contact-details h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .contact-details p {
+            color: var(--light-text);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .footer-logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-logo-text span {
+            color: var(--accent-color);
+        }
+
+        .footer-about {
+            color: #cbd5e1;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .footer-links h3, .footer-contact h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            color: #cbd5e1;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text {
+                margin-bottom: 50px;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .profile-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                text-align: center;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-title {
+                font-size: 2.3rem;
+            }
+            
+            .stat-card {
+                width: 100%;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            .hero {
+                padding-top: 120px;
+                padding-bottom: 60px;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">S</div>
+                <div class="logo-text">সোনিসিয়াম <span>কোয়ান্টাম ল্যাব</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">হোম</a>
+                <a href="#research">গবেষণা</a>
+                <a href="#applications">ব্যবহার</a>
+                <a href="#data">ডাটা</a>
+                <a href="#future">ভবিষ্যৎ</a>
+                <a href="#profile">প্রোফাইল</a>
+                <a href="#lab">ল্যাব</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div class="hero-text" data-aos="fade-right">
+                <span class="hero-badge">কোয়ান্টাম-অপ্টিমাইজড মেটাল</span>
+                <h1 class="hero-title">Zonex-218: <span>মহাকাশ প্রযুক্তির নতুন অধ্যায়</span></h1>
+                <p class="hero-description">
+                    সোনিসিয়াম কোয়ান্টাম ল্যাব গর্বের সাথে উপস্থাপন করছে Zonex-218, একটি বিপ্লবী কোয়ান্টাম-অপ্টিমাইজড সংকর ধাতু। 
+                    ভ্যারিয়েশনাল কোয়ান্টাম আইজেনসলভার (VQE) অ্যালগরিদম ব্যবহার করে ডিজাইনকৃত এই উপাদানটি অ্যারোস্পেস ইঞ্জিনিয়ারিংয়ে 
+                    যুগান্তকারী পরিবর্তন আনবে। উচ্চ দৃঢ়তা, হালকা ওজন এবং চরম তাপমাত্রা সহনশীলতা একে ভবিষ্যতের প্রযুক্তির জন্য আদর্শ করে তুলেছে।
+                </p>
+                <div class="hero-btns">
+                    <a href="#research" class="btn">গবেষণা বিশ্লেষণ দেখুন</a>
+                    <a href="#data" class="btn btn-outline">ডাটা ভিজ্যুয়ালাইজেশন</a>
+                </div>
+            </div>
+            
+            <div class="hero-stats" data-aos="fade-left">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-weight"></i></div>
+                    <div class="stat-value">২১৮.৭</div>
+                    <div class="stat-label">ইয়াং মডুলাস (GPa)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-fire"></i></div>
+                    <div class="stat-value">১২১৫°C</div>
+                    <div class="stat-label">গলনাঙ্ক</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-atom"></i></div>
+                    <div class="stat-value">-১৫.৪৪</div>
+                    <div class="stat-label">গ্রাউন্ড স্টেট এনার্জি (eV)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+                    <div class="stat-value">৭৬.৮</div>
+                    <div class="stat-label">তাপ পরিবাহিতা (W/m·K)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research & Innovation Section -->
+    <section class="research" id="research">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>গবেষণা ও উদ্ভাবন হাইলাইট</h2>
+                <p class="section-subtitle">কোয়ান্টাম কম্পিউটিং এবং আধুনিক মেটালার্জির সমন্বয়ে Zonex-218 এর উন্নয়ন প্রক্রিয়া</p>
+            </div>
+            
+            <div class="research-cards">
+                <div class="research-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="research-icon"><i class="fas fa-quantum-computer"></i></div>
+                    <h3>কোয়ান্টাম কম্পিউটেশন</h3>
+                    <p>ভ্যারিয়েশনাল কোয়ান্টাম আইজেনসলভার (VQE) অ্যালগরিদম ব্যবহার করে আণবিক কাঠামো অপ্টিমাইজেশন। কোয়ান্টাম সিমুলেশন দ্বারা গ্রাউন্ড স্টেট এনার্জি নির্ধারণ (-১৫.৪৪ eV) যা উপাদানের স্থায়িত্ব নিশ্চিত করে।</p>
+                </div>
+                
+                <div class="research-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="research-icon"><i class="fas fa-microscope"></i></div>
+                    <h3>উন্নত মেটালার্জি</h3>
+                    <p>ড্রাই প্রসেস পদ্ধতিতে ১২০০°C তাপমাত্রায় আর্গন গ্যাস শিল্ডেড পরিবেশে সংশ্লেষণ। নিয়ন্ত্রিত শীতলীকরণ (৫°C/মিনিট) দ্বারা মাইক্রোস্ট্রাকচার নিয়ন্ত্রণ, যা যান্ত্রিক বৈশিষ্ট্য উন্নত করে।</p>
+                </div>
+                
+                <div class="research-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="research-icon"><i class="fas fa-robot"></i></div>
+                    <h3>কৃত্রিম বুদ্ধিমত্তা</h3>
+                    <p>মেশিন লার্নিং অ্যালগরিদম দ্বারা উপাদান বৈশিষ্ট্য ভবিষ্যদ্বাণী এবং অপ্টিমাইজেশন। সিমুলেশন ডাটা বিশ্লেষণ করে সর্বোত্তম উপাদান সমন্বয় নির্ধারণ, যা প্রচলিত ট্রায়াল-অ্যান্ড-এরর পদ্ধতির চেয়ে ৯০% বেশি দক্ষ।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Applications Section -->
+    <section class="applications" id="applications">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>ব্যবহার ক্ষেত্র ও সম্ভাবনা</h2>
+                <p class="section-subtitle">Zonex-218 এর বহুমুখী ব্যবহার যা বিভিন্ন শিল্পে বিপ্লব আনতে পারে</p>
+            </div>
+            
+            <div class="application-grid">
+                <div class="application-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="app-icon"><i class="fas fa-plane"></i></div>
+                    <h3>অ্যারোস্পেস ইন্ডাস্ট্রি</h3>
+                    <p>বিমানের কাঠামো, উইং স্পার্স, ল্যান্ডিং গিয়ার এবং ফুসেলেজ ফ্রেমের জন্য আদর্শ। ওজন কমানোর মাধ্যমে জ্বালানি দক্ষতা বৃদ্ধি করে।</p>
+                </div>
+                
+                <div class="application-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="app-icon"><i class="fas fa-satellite"></i></div>
+                    <h3>স্যাটেলাইট প্রযুক্তি</h3>
+                    <p>কক্ষপথের চরম তাপমাত্রা (-১৫০°C থেকে +১৫০°C) সহ্য করার ক্ষমতা। স্পেসক্রাফট কাঠামো এবং তাপীয় সুরক্ষার জন্য উপযুক্ত।</p>
+                </div>
+                
+                <div class="application-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="app-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>প্রতিরক্ষা সরঞ্জাম</h3>
+                    <p>উচ্চ গতির ড্রোন, মিসাইল বডি পার্টস এবং সৈন্যের সুরক্ষা সরঞ্জামের জন্য। ক্ষয়রোধী এবং উচ্চ শক্তি-ওজন অনুপাত বিশিষ্ট।</p>
+                </div>
+                
+                <div class="application-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="app-icon"><i class="fas fa-industry"></i></div>
+                    <h3>উচ্চ-ক্ষমতার ইঞ্জিন</h3>
+                    <p>জেট ইঞ্জিন, গ্যাস টারবাইন এবং রকেট প্রপালশন সিস্টেমের জন্য। উচ্চ তাপমাত্রা সহনশীলতা এবং ক্রিপ রেজিস্ট্যান্স।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Visualization Section -->
+    <section class="data-viz" id="data">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>ডাটা ভিজ্যুয়ালাইজেশন</h2>
+                <p class="section-subtitle">Zonex-218 এর তুলনামূলক বিশ্লেষণ এবং কারিগরি ডাটা</p>
+            </div>
+            
+            <div class="charts-container">
+                <div class="chart-card" data-aos="fade-up" data-aos-delay="100">
+                    <h3>ইয়াং মডুলাস তুলনা (GPa)</h3>
+                    <div class="chart-container">
+                        <canvas id="youngsModulusChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card" data-aos="fade-up" data-aos-delay="200">
+                    <h3>তাপীয় বৈশিষ্ট্য তুলনা</h3>
+                    <div class="chart-container">
+                        <canvas id="thermalChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="data-stats" style="margin-top: 50px;" data-aos="fade-up">
+                <h3 style="text-align: center; margin-bottom: 30px;">মুখ্য বৈশিষ্ট্যসমূহ</h3>
+                <div class="research-cards">
+                    <div class="research-card">
+                        <div class="research-icon"><i class="fas fa-compress-arrows-alt"></i></div>
+                        <h3>যান্ত্রিক বৈশিষ্ট্য</h3>
+                        <p>ইয়াং মডুলাস: ২১৮.৭ GPa<br>শিয়ার মডুলাস: ৯৩.৮ GPa<br>বাল্ক মডুলাস: ১৮৯.৩ GPa<br>নমনীয়তা: ১৯.৪%</p>
+                    </div>
+                    
+                    <div class="research-card">
+                        <div class="research-icon"><i class="fas fa-thermometer-half"></i></div>
+                        <h3>তাপীয় বৈশিষ্ট্য</h3>
+                        <p>গলনাঙ্ক: ১২১৫°C (১৪৮৮ K)<br>তাপীয় পরিবাহিতা: ৭৬.৮ W/m·K<br>তাপীয় প্রসারণ: ১১.৬৭ × ১০⁻⁶/K</p>
+                    </div>
+                    
+                    <div class="research-card">
+                        <div class="research-icon"><i class="fas fa-magnet"></i></div>
+                        <h3>বৈদ্যুতিক ও চৌম্বকীয়</h3>
+                        <p>বৈদ্যুতিক পরিবাহিতা: কন্ডাক্টর<br>চৌম্বকীয় বৈশিষ্ট্য: প্যারাম্যাগনেটিক<br>ম্যাগনেটিক মোমেন্ট: ৪.৪১৩ μB</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Research Section -->
+    <section class="future-research" id="future">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>ভবিষ্যৎ প্রয়োগ ও গবেষণা দিকনির্দেশনা</h2>
+                <p class="section-subtitle">Zonex-218 এর উন্নয়নের পরবর্তী ধাপ এবং সম্ভাব্য নতুন প্রয়োগ ক্ষেত্র</p>
+            </div>
+            
+            <div class="future-research-list">
+                <div class="research-item" data-aos="fade-right" data-aos-delay="100">
+                    <div class="research-number">১</div>
+                    <div class="research-content">
+                        <h3>স্কেলিং ও ব্যাচ প্রোডাকশন</h3>
+                        <p>ল্যাবরেটরি স্কেল থেকে ইন্ডাস্ট্রিয়াল স্কেলে উৎপাদন প্রক্রিয়া উন্নয়ন। ব্যয়-কার্যকরী উৎপাদন কৌশল উদ্ভাবন যা বাণিজ্যিক ব্যবহারের জন্য উপযুক্ত।</p>
+                    </div>
+                </div>
+                
+                <div class="research-item" data-aos="fade-right" data-aos-delay="200">
+                    <div class="research-number">২</div>
+                    <div class="research-content">
+                        <h3>বহুমুখী প্রয়োগ অন্বেষণ</h3>
+                        <p>চিকিৎসা যন্ত্রপাতি, স্বয়ংচালিত শিল্প, এবং নবায়নযোগ্য শক্তি সেক্টরে Zonex-218 এর ব্যবহারযোগ্যতা গবেষণা। বিশেষ করে ইলেকট্রিক গাড়ির ব্যাটারি হাউজিং এবং হাইড্রোজেন ফুয়েল সেল কম্পোনেন্টস।</p>
+                    </div>
+                </div>
+                
+                <div class="research-item" data-aos="fade-right" data-aos-delay="300">
+                    <div class="research-number">৩</div>
+                    <div class="research-content">
+                        <h3>উন্নত বৈশিষ্ট্য বিশ্লেষণ</h3>
+                        <p>দীর্ঘমেয়াদী স্থায়িত্ব, চক্রীয় ক্লান্তি প্রতিরোধ ক্ষমতা, এবং চরম পরিবেশে কর্মদক্ষতা মূল্যায়ন। কৃত্রিম বুদ্ধিমত্তা ব্যবহার করে উপাদানের জীবনকাল ভবিষ্যদ্বাণী মডেল উন্নয়ন।</p>
+                    </div>
+                </div>
+                
+                <div class="research-item" data-aos="fade-right" data-aos-delay="400">
+                    <div class="research-number">৪</div>
+                    <div class="research-content">
+                        <h3>আন্তর্জাতিক সহযোগিতা</h3>
+                        <p>বিশ্বের শীর্ষস্থানীয় গবেষণা প্রতিষ্ঠান এবং শিল্প প্রতিষ্ঠানের সাথে যৌথ গবেষণা প্রকল্প বাস্তবায়ন। প্রযুক্তি স্থানান্তর এবং জ্ঞান বিনিময়ের মাধ্যমে বৈশ্বিক প্রযুক্তি বাজারে প্রবেশের সুযোগ সৃষ্টি।</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section class="profile" id="profile">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>গবেষণা দল পরিচিতি</h2>
+                <p class="section-subtitle">Zonex-218 গবেষণা প্রকল্পের মূল গবেষক ও উদ্ভাবক</p>
+            </div>
+            
+            <div class="profile-container" data-aos="fade-up">
+                <div class="profile-image">
+                    <img src="https://i.postimg.cc/W1xVRpXh/FB-IMG-1767603458852.jpg" alt="হুসাইন বিল্লাহ - গবেষক">
+                </div>
+                
+                <div class="profile-info">
+                    <h2>হুসাইন বিল্লাহ</h2>
+                    <p class="profile-title">প্রধান গবেষক ও উদ্ভাবক, সোনিসিয়াম কোয়ান্টাম ল্যাব</p>
+                    <p class="profile-bio">
+                        কোয়ান্টাম কম্পিউটিং এবং উপকরণ বিজ্ঞানে বিশেষজ্ঞ হুসাইন বিল্লাহ Zonex-218 গবেষণা প্রকল্পের নেতৃত্ব দিচ্ছেন। 
+                        তার নির্দেশনায় দলটি ভ্যারিয়েশনাল কোয়ান্টাম আইজেনসলভার (VQE) অ্যালগরিদম ব্যবহার করে বিশ্বের প্রথম 
+                        কোয়ান্টাম-অপ্টিমাইজড অ্যারোস্পেস গ্রেড মেটাল উন্নয়নে সক্ষম হয়েছে। কৃত্রিম বুদ্ধিমত্তা এবং কোয়ান্টাম 
+                        কম্পিউটিং এর সমন্বয়ে আধুনিক উপকরণ বিজ্ঞানে নতুন দিগন্ত উন্মোচন তার গবেষণার মূল লক্ষ্য।
+                    </p>
+                    
+                    <div class="profile-links">
+                        <a href="https://hussainbillah.github.io/Portfolio-by-Hussain-Billah/" target="_blank" class="profile-link">
+                            <i class="fas fa-globe"></i> Portfolio ওয়েবসাইট
+                        </a>
+                        <a href="#lab" class="profile-link">
+                            <i class="fas fa-flask"></i> গবেষণা ল্যাব
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sonicium Quantum Lab Section -->
+    <section class="lab-section" id="lab">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>সোনিসিয়াম কোয়ান্টাম ল্যাব</h2>
+                <p class="section-subtitle">উদ্ভাবন ও গবেষণায় নেতৃত্বদানকারী প্রতিষ্ঠান</p>
+            </div>
+            
+            <div class="lab-container" data-aos="fade-up">
+                <div class="lab-info">
+                    <h2>গবেষণা ও উদ্ভাবনে অগ্রণী</h2>
+                    <p class="lab-description">
+                        সোনিসিয়াম কোয়ান্টাম ল্যাব বাংলাদেশের একটি অগ্রণী গবেষণা প্রতিষ্ঠান যা কোয়ান্টাম কম্পিউটিং, 
+                        কৃত্রিম বুদ্ধিমত্তা এবং উপকরণ বিজ্ঞানে নিবিড় গবেষণা পরিচালনা করে। ল্যাবটির লক্ষ্য হল 
+                        প্রযুক্তির মাধ্যমে দেশের আর্থ-সামাজিক উন্নয়নে অবদান রাখা এবং বৈশ্বিক গবেষণা সম্প্রদায়ের 
+                        সাথে প্রতিযোগিতামূলক অবস্থান তৈরি করা। Zonex-218 প্রকল্প এই লক্ষ্যেরই একটি প্রতিফলন।
+                    </p>
+                    <p class="lab-description">
+                        ল্যাবে রয়েছে উচ্চ ক্ষমতাসম্পন্ন কোয়ান্টাম সিমুলেশন সুবিধা, অ্যাডভান্সড মেটালার্জি ল্যাব, 
+                        এবং কৃত্রিম বুদ্ধিমত্তা গবেষণা কেন্দ্র। গবেষকদের মধ্যে রয়েছেন পদার্থবিদ্যা, উপকরণ বিজ্ঞান, 
+                        কম্পিউটার বিজ্ঞান এবং রসায়ন শাস্ত্রের বিশেষজ্ঞরা যারা সমন্বিতভাবে কাজ করে যাচ্ছেন 
+                        ভবিষ্যতের প্রযুক্তির জন্য প্রয়োজনীয় উপকরণ উদ্ভাবনে।
+                    </p>
+                </div>
+                
+                <div class="contact-info" data-aos="fade-left">
+                    <h3 style="margin-bottom: 25px;">যোগাযোগ তথ্য</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-globe"></i></div>
+                        <div class="contact-details">
+                            <h4>ওয়েবসাইট</h4>
+                            <p>https://soniciumquantumlab.com/</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-details">
+                            <h4>ইমেইল</h4>
+                            <p>ceo@sonicium.ltd</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                        <div class="contact-details">
+                            <h4>হোয়াটসঅ্যাপ</h4>
+                            <p>+8801919391942</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-details">
+                            <h4>ঠিকানা</h4>
+                            <p>আমান্তা এস,এইচ টাওয়ার, চতুর্থ তলা,জয়দেবপুর রোড-গাজীপুর ১৭০০, বাংলাদেশ</p>
+                        </div>
+                    </div>
+                    
+                    <a href="https://soniciumquantumlab.com/" target="_blank" class="btn" style="width: 100%; text-align: center; margin-top: 20px;">
+                        ল্যাব ওয়েবসাইট ভিজিট করুন
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">S</div>
+                        <div class="footer-logo-text">সোনিসিয়াম <span>কোয়ান্টাম ল্যাব</span></div>
+                    </div>
+                    <p class="footer-about">
+                        সোনিসিয়াম কোয়ান্টাম ল্যাব বাংলাদেশের একটি অগ্রণী গবেষণা প্রতিষ্ঠান যা কোয়ান্টাম প্রযুক্তি, 
+                        কৃত্রিম বুদ্ধিমত্তা এবং উপকরণ বিজ্ঞানে নিবিড় গবেষণা পরিচালনা করে। Zonex-218 প্রকল্প আমাদের 
+                        উদ্ভাবনী চিন্তাভাবনার একটি উজ্জ্বল উদাহরণ।
+                    </p>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>দ্রুত লিংক</h3>
+                    <ul>
+                        <li><a href="#home">হোম</a></li>
+                        <li><a href="#research">গবেষণা</a></li>
+                        <li><a href="#applications">ব্যবহার</a></li>
+                        <li><a href="#data">ডাটা</a></li>
+                        <li><a href="#future">ভবিষ্যৎ</a></li>
+                        <li><a href="#profile">প্রোফাইল</a></li>
+                        <li><a href="#lab">ল্যাব</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>যোগাযোগ</h3>
+                    <p><i class="fas fa-envelope"></i> ceo@sonicium.ltd</p>
+                    <p><i class="fab fa-whatsapp"></i> +8801919391942</p>
+                    <p><i class="fas fa-globe"></i> https://soniciumquantumlab.com/</p>
+                    <p><i class="fas fa-map-marker-alt"></i> আমান্তা এস,এইচ টাওয়ার, চতুর্থ তলা,জয়দেবপুর রোড-গাজীপুর ১৭০০, বাংলাদেশ</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>সোনিসিয়াম কোয়ান্টাম ল্যাব © ২০২৬। সর্বস্বত্ব সংরক্ষিত। Zonex-218 একটি কোয়ান্টাম-অপ্টিমাইজড অ্যারোস্পেস গ্রেড মেটাল গবেষণা প্রকল্প।</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Young's Modulus Comparison Chart
+            const youngsModulusCtx = document.getElementById('youngsModulusChart').getContext('2d');
+            const youngsModulusChart = new Chart(youngsModulusCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Zonex-218', 'স্টিল (316L)', 'টাইটানিয়াম (Ti-6Al-4V)', 'অ্যালুমিনিয়াম 7075'],
+                    datasets: [{
+                        label: 'ইয়াং মডুলাস (GPa)',
+                        data: [218.7, 193, 113.8, 71.7],
+                        backgroundColor: [
+                            'rgba(6, 182, 212, 0.8)',
+                            'rgba(148, 163, 184, 0.6)',
+                            'rgba(148, 163, 184, 0.6)',
+                            'rgba(148, 163, 184, 0.6)'
+                        ],
+                        borderColor: [
+                            'rgba(6, 182, 212, 1)',
+                            'rgba(148, 163, 184, 1)',
+                            'rgba(148, 163, 184, 1)',
+                            'rgba(148, 163, 184, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'ইয়াং মডুলাস (GPa)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.parsed.y + ' GPa';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Thermal Properties Chart
+            const thermalCtx = document.getElementById('thermalChart').getContext('2d');
+            const thermalChart = new Chart(thermalCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['গলনাঙ্ক (°C)', 'তাপ পরিবাহিতা (W/m·K)', 'তাপীয় প্রসারণ (10⁻⁶/K)', 'তাপীয় স্থিতিশীলতা'],
+                    datasets: [
+                        {
+                            label: 'Zonex-218',
+                            data: [9, 8, 7, 9],
+                            backgroundColor: 'rgba(6, 182, 212, 0.2)',
+                            borderColor: 'rgba(6, 182, 212, 1)',
+                            pointBackgroundColor: 'rgba(6, 182, 212, 1)',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: 'rgba(6, 182, 212, 1)'
+                        },
+                        {
+                            label: 'স্টিল (316L)',
+                            data: [7, 6, 4, 8],
+                            backgroundColor: 'rgba(148, 163, 184, 0.2)',
+                            borderColor: 'rgba(148, 163, 184, 1)',
+                            pointBackgroundColor: 'rgba(148, 163, 184, 1)',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: 'rgba(148, 163, 184, 1)'
+                        },
+                        {
+                            label: 'টাইটানিয়াম',
+                            data: [8, 5, 5, 7],
+                            backgroundColor: 'rgba(30, 64, 175, 0.2)',
+                            borderColor: 'rgba(30, 64, 175, 1)',
+                            pointBackgroundColor: 'rgba(30, 64, 175, 1)',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: 'rgba(30, 64, 175, 1)'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: true
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 10
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+                    header.style.background = 'rgba(255, 255, 255, 0.98)';
+                } else {
+                    header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.05)';
+                    header.style.background = 'rgba(255, 255, 255, 0.95)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
